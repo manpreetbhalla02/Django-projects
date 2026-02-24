@@ -39,13 +39,17 @@
   </div>
 </section>
 
-<section id="about" class="py-5 bg-light">
+<section id="about" class="py-5">
   <div class="container">
     <h3 class="section-title">About</h3>
-    <p>{{ profile.detailed_intro|default:'Add your detailed introduction from admin.' }}</p>
-    {% if profile and profile.experience_summary %}
-      <p class="mb-4"><strong>Experience Summary:</strong> {{ profile.experience_summary }}</p>
-    {% endif %}
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-8">
+        <p class="lead">{{ profile.detailed_intro|default:'Add your detailed introduction from admin.' }}</p>
+        {% if profile and profile.experience_summary %}
+          <p class="mt-4"><strong style="color: #667eea;">Experience Summary:</strong><br/>{{ profile.experience_summary }}</p>
+        {% endif %}
+      </div>
+    </div>
 
     <h4 class="h5 mt-4">Education</h4>
     <div class="row g-3 mt-1">
@@ -104,7 +108,7 @@
   </div>
 </section>
 
-<section id="projects" class="py-5 bg-light">
+<section id="projects" class="py-5">
   <div class="container">
     <h3 class="section-title">Projects</h3>
     <div class="row g-4">
@@ -160,7 +164,7 @@
   </div>
 </section>
 
-<section id="certificates" class="py-5 bg-light">
+<section id="certificates" class="py-5">
   <div class="container">
     <h3 class="section-title">Certificates</h3>
     <div class="row g-4">
@@ -182,31 +186,44 @@
   </div>
 </section>
 
-<section id="contact" class="py-5">
+<section id="contact" class="py-5" style="background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);">
   <div class="container">
-    <h3 class="section-title">Contact</h3>
+    <h3 class="section-title">Get In Touch</h3>
+    <p class="text-center text-muted mb-4" style="font-size: 1.1rem; max-width: 600px; margin-left: auto; margin-right: auto;">I'm always interested in hearing about new projects and opportunities.</p>
     {% if messages %}
       {% for message in messages %}
-        <div class="alert alert-success">{{ message }}</div>
+        <div class="alert alert-success alert-dismissible fade show" role="alert" style="margin-bottom: 2rem; border-left: 4px solid #28a745; background: linear-gradient(135deg, rgba(40, 167, 69, 0.1) 0%, rgba(40, 167, 69, 0.05) 100%);">
+          <strong>✓ Success!</strong> {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
       {% endfor %}
     {% endif %}
-    <div class="row">
-      <div class="col-lg-8">
-        <form method="post" class="card border-0 shadow-sm p-4">
+    <div class="row justify-content-center">
+      <div class="col-lg-7">
+        <form method="post" class="card border-0 shadow-lg p-5">
           {% csrf_token %}
           <div class="mb-3">
             <label class="form-label">Name</label>
             {{ contact_form.name }}
+            {% if contact_form.name.errors %}
+              <div class="invalid-feedback d-block">{{ contact_form.name.errors }}</div>
+            {% endif %}
           </div>
           <div class="mb-3">
             <label class="form-label">Email</label>
             {{ contact_form.email }}
+            {% if contact_form.email.errors %}
+              <div class="invalid-feedback d-block">{{ contact_form.email.errors }}</div>
+            {% endif %}
           </div>
           <div class="mb-3">
             <label class="form-label">Message</label>
             {{ contact_form.message }}
+            {% if contact_form.message.errors %}
+              <div class="invalid-feedback d-block">{{ contact_form.message.errors }}</div>
+            {% endif %}
           </div>
-          <button type="submit" class="btn btn-dark">Send Message</button>
+          <button type="submit" class="btn btn-primary w-100 fw-bold py-2">Send Message</button>
         </form>
       </div>
     </div>
