@@ -1,0 +1,215 @@
+{% extends 'portfolio/base.html' %}
+
+{% block title %}{{ profile.full_name|default:'Dynamic Portfolio' }}{% endblock %}
+
+{% block content %}
+<section id="home" class="hero-section py-5">
+  <div class="container py-4">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <h1 class="display-5 fw-bold">{{ profile.full_name|default:'Your Name' }}</h1>
+        <h2 class="h4 text-muted mb-3">{{ profile.title|default:'Your Title' }}</h2>
+        <p class="lead">{{ profile.short_bio|default:'Update your profile details from admin.' }}</p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          {% if profile and profile.resume %}
+            <a href="{{ profile.resume.url }}" class="btn btn-primary" download>Download Resume</a>
+          {% endif %}
+          {% if profile and profile.github_url %}
+            <a href="{{ profile.github_url }}" class="btn btn-outline-dark" target="_blank">GitHub</a>
+          {% endif %}
+          {% if profile and profile.linkedin_url %}
+            <a href="{{ profile.linkedin_url }}" class="btn btn-outline-primary" target="_blank">LinkedIn</a>
+          {% endif %}
+          {% if profile and profile.email %}
+            <a href="mailto:{{ profile.email }}" class="btn btn-outline-secondary">Email</a>
+          {% endif %}
+          {% if profile and profile.phone %}
+            <span class="btn btn-light border">{{ profile.phone }}</span>
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-lg-5 text-center">
+        {% if profile and profile.profile_photo %}
+          <img src="{{ profile.profile_photo.url }}" alt="Profile photo" class="img-fluid rounded-circle profile-photo shadow-sm" />
+        {% else %}
+          <div class="profile-placeholder rounded-circle mx-auto d-flex align-items-center justify-content-center">Photo</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="py-5 bg-light">
+  <div class="container">
+    <h3 class="section-title">About</h3>
+    <p>{{ profile.detailed_intro|default:'Add your detailed introduction from admin.' }}</p>
+    {% if profile and profile.experience_summary %}
+      <p class="mb-4"><strong>Experience Summary:</strong> {{ profile.experience_summary }}</p>
+    {% endif %}
+
+    <h4 class="h5 mt-4">Education</h4>
+    <div class="row g-3 mt-1">
+      {% for education in educations %}
+        <div class="col-md-6">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title mb-1">{{ education.degree }}</h5>
+              <p class="mb-1 text-muted">{{ education.institution }}</p>
+              <small class="text-secondary">
+                {{ education.start_date }} -
+                {% if education.is_current %}Present{% else %}{{ education.end_date|default:'N/A' }}{% endif %}
+              </small>
+              {% if education.description %}
+                <p class="mt-2 mb-0">{{ education.description }}</p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-muted">No education records yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="py-5">
+  <div class="container">
+    <h3 class="section-title">Skills</h3>
+    <div class="row g-4">
+      {% for category in skill_categories %}
+        <div class="col-md-6">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <h4 class="h6 text-uppercase mb-3">{{ category.name }}</h4>
+              {% for skill in category.skills.all %}
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between">
+                    <span>{{ skill.name }}</span>
+                    <span>{{ skill.level }}%</span>
+                  </div>
+                  <div class="progress" role="progressbar" aria-label="{{ skill.name }}" aria-valuenow="{{ skill.level }}" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" style="width: {{ skill.level }}%;"></div>
+                  </div>
+                </div>
+              {% empty %}
+                <p class="text-muted mb-0">No skills in this category.</p>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-muted">No skill categories yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="py-5 bg-light">
+  <div class="container">
+    <h3 class="section-title">Projects</h3>
+    <div class="row g-4">
+      {% for project in projects %}
+        <div class="col-lg-4 col-md-6">
+          <div class="card h-100 border-0 shadow-sm">
+            {% if project.image %}
+              <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}" />
+            {% endif %}
+            <div class="card-body d-flex flex-column">
+              <h5 class="card-title">{{ project.title }}</h5>
+              <p class="card-text">{{ project.description }}</p>
+              <p class="small text-muted mb-2"><strong>Stack:</strong> {{ project.tech_stack }}</p>
+              {% if project.completion_date %}
+                <p class="small text-muted">Completed: {{ project.completion_date }}</p>
+              {% endif %}
+              <div class="mt-auto d-flex gap-2 flex-wrap">
+                {% if project.github_link %}<a href="{{ project.github_link }}" target="_blank" class="btn btn-sm btn-outline-dark">GitHub</a>{% endif %}
+                {% if project.live_demo_link %}<a href="{{ project.live_demo_link }}" target="_blank" class="btn btn-sm btn-primary">Live Demo</a>{% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-muted">No projects added yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="internships" class="py-5">
+  <div class="container">
+    <h3 class="section-title">Internships & Experience</h3>
+    <div class="row g-4">
+      {% for internship in internships %}
+        <div class="col-md-6">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title">{{ internship.role }}</h5>
+              <p class="mb-1"><strong>{{ internship.company_name }}</strong></p>
+              <p class="text-muted small">{{ internship.duration }}</p>
+              <p class="mb-3">{{ internship.description }}</p>
+              {% if internship.certificate %}
+                <a href="{{ internship.certificate.url }}" class="btn btn-sm btn-outline-primary" target="_blank">View Certificate</a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-muted">No internship records yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="certificates" class="py-5 bg-light">
+  <div class="container">
+    <h3 class="section-title">Certificates</h3>
+    <div class="row g-4">
+      {% for certificate in certificates %}
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title">{{ certificate.title }}</h5>
+              <p class="mb-1">{{ certificate.issuing_organization }}</p>
+              <p class="small text-muted">Issued: {{ certificate.issue_date }}</p>
+              <a href="{{ certificate.file.url }}" target="_blank" class="btn btn-sm btn-outline-primary">Open File</a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-muted">No certificates added yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="py-5">
+  <div class="container">
+    <h3 class="section-title">Contact</h3>
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-success">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+    <div class="row">
+      <div class="col-lg-8">
+        <form method="post" class="card border-0 shadow-sm p-4">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label">Name</label>
+            {{ contact_form.name }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            {{ contact_form.email }}
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Message</label>
+            {{ contact_form.message }}
+          </div>
+          <button type="submit" class="btn btn-dark">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

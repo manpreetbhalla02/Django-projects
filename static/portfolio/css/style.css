@@ -1,0 +1,39 @@
+body {
+    scroll-behavior: smooth;
+}
+
+.hero-section {
+    background: linear-gradient(180deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.section-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+}
+
+.profile-photo,
+.profile-placeholder {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+}
+
+.profile-placeholder {
+    background-color: #e9ecef;
+    font-size: 1.25rem;
+    color: #6c757d;
+}
+
+.progress {
+    height: 8px;
+}
+
+.footer-link {
+    color: #f8f9fa;
+    text-decoration: none;
+}
+
+.footer-link:hover {
+    color: #ced4da;
+}
